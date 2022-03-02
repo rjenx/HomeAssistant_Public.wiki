@@ -6,7 +6,7 @@ Early on my configuration was broken down into packages of code related to speci
 
 **[Announce](https://github.com/rjenx/HomeAssistant_Public/wiki/Announce)** - SONOS yaml to manage joining, unjoining multiple SONOS speakers 
 
-**Backup** - Schedules backups of the Home Assistant system 
+**[Backup](https://github.com/rjenx/HomeAssistant_Public/wiki/Backup)** - Schedules backups of the Home Assistant system 
 
 **Car** - Integration to my car management system and monitoring whether I have left the door unlocked, again!
 
