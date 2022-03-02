@@ -68,6 +68,8 @@ None
 
 ## FUTURE
 
+### Automated offline storage
+
 The backups are currently stored within the Home Assistant server, with copies taken to a NAS for extra security. I originally intended to use rsync to do this automatically but currently re-evaluating this as an option or whether to back up to an external store such as Amazon S3 or Dropbox. 
 
 
