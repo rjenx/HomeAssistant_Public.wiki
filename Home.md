@@ -8,6 +8,8 @@ Early on my configuration was broken down into packages of code related to speci
 
 **[Backup](https://github.com/rjenx/HomeAssistant_Public/wiki/Backup)** - Schedules backups of the Home Assistant system 
 
+**[Batteries](https://github.com/rjenx/HomeAssistant_Public/wiki/Batteries)** - Monitors battery state for devices 
+
 **Car** - Integration to my car management system and monitoring whether I have left the door unlocked, again!
 
 **Environment** - Smoke, Carbon Monoxide and heat sensors 
