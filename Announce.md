@@ -1,4 +1,4 @@
-Announce was created to provide a common set of announcement automations. I own a SONOS system and the integration allows me to combine speakers located in different parts of the house to play the same music or make announcements. Originally all the SONOS automations were meant to be here, with scripts being called by other automations. So far this has proved unreliable and more difficult to implement. So far this only contains a simple set of scripts to join and unjoin various SONOS speakers. 
+Announce was created to provide a common set of announcement automations. I own a SONOS system and the integration allows me to combine speakers located in different parts of the house to play the same music or make announcements. Originally all the SONOS automations were meant to be here, with scripts being called by other automations. So far this has proved unreliable and more difficult to implement. So this only contains a simple set of scripts to join and unjoin various SONOS speakers at this time. 
 
 **AUTOMATIONS**
 
