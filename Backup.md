@@ -61,6 +61,18 @@ This, as the name suggests, creates a full backup once per week which is then st
           keep_days: 28 # Store backup for a month, basically perform 1 backup each week and store for 4 weeks.
       - service: auto_backup.purge` 
 
+### Notify backup failure
+
+This automation checks of any notification of backup failure and notifies via the Home Assistant messages that the back has failed. This is triggered by an event rather than time. 
+
+    `trigger:
+      platform: event
+      event_type: auto_backup.backup_failed
+    action:
+      service: persistent_notification.create
+      data:
+        title: "Backup Failed."
+        message: "Name: {{ trigger.event.data.name }}\nError: {{ trigger.event.data.error }}"`
 
 ## SCRIPTS
 
