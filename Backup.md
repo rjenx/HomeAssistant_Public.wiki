@@ -20,7 +20,7 @@ Captures a partial backup every six hours and keeps for 2 days. This only stores
           # - share
         keep_days: 2`
 
-## Perform Daily Backup
+### Perform Daily Backup
 
 This backup is created daily for all folders in Home Assistant, it is completed every day bar Mondays as the weekly backup is done Monday.  Daily backups are automatically kept for 7 days, at the end of which they are automatically deleted. 
 
@@ -43,7 +43,7 @@ This backup is created daily for all folders in Home Assistant, it is completed 
           `name: "DailyBackup: {{ now().strftime('%A, %B %-d, %Y') }}"`
           `keep_days: 7`
 
-## Perform Weekly Backup 
+### Perform Weekly Backup 
 
 This, as the name suggests, creates a full backup once per week which is then stored for 28 days. By overlapping the backups, in theory, it should minimise the risk of any changes being losted through server failure or SSD failure. The automation also purges expired backups to clean up the storage.  
 
