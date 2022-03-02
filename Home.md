@@ -4,7 +4,7 @@ From there it has grown to over 50 devices and quite a lot of yaml code.
 
 Early on my configuration was broken down into packages of code related to specific functions. The packages currently are: 
 
-**Announce** - SONOS yaml to manage joining, unjoining multiple SONOS speakers 
+**[Announce](https://github.com/rjenx/HomeAssistant_Public/wiki/Announce)** - SONOS yaml to manage joining, unjoining multiple SONOS speakers 
 
 **Backup** - Schedules backups of the Home Assistant system 
 
