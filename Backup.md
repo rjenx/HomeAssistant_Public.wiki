@@ -1,23 +1,74 @@
 Backup as it name suggests provides functionality to backup my Home Assistant system. I use the Autobackup integration which provides all the functionality needed. ([Link to Github](https://github.com/jcwillox/hass-auto-backup)). This allows you to define time patterns for backups and what to backup. In mine I have generally followed the recommendations of the author, a partial backup every 6 hours, this takes care of any changes I make to code. A Daily backup which is kept for 7 days and finally a weekly backup which is kept for 28 days. This ensures there is always a backup available for any disasters that may occur
 
-**AUTOMATIONS**
+## AUTOMATIONS
 
-None yet. 
+### Perform Auto Backup
 
-**SCRIPTS**
+Captures a partial backup every six hours and keeps for 2 days. This only stores changes to Homeassistant.
 
-**sonos_all:** 
+    trigger:
+      platform: time_pattern # Perform backup every 6 hours.
+      hours: "/6"
+    action:
+      service: auto_backup.backup_partial # Only perform a partial backup to save storage.
+      data:
+        name: "Partial_Backup: {{ now().strftime('%a, %-I:%M %p (%d/%m/%Y)') }}"
+        addons:
+          # - core_mariadb
+        folders:
+          - homeassistant
+          # - share
+        keep_days: 2`
 
-Link speakers in Dining Room, Lounge, Kitchen, Garage and Master Bedroom to allow announcements throughout the house. 
+## Perform Daily Backup
 
-**sonos_leave**
+This backup is created daily for all folders in Home Assistant, it is completed every day bar Mondays as the weekly backup is done Monday.  Daily backups are automatically kept for 7 days, at the end of which they are automatically deleted. 
 
-Unlink those speakers linked in sonos_all. Utilised after the announcement has been completed to return the speakers to independent operation. 
+    `trigger:`
+      `platform: time`
+      `at: "02:30:00"`
+    `condition:`
+      `condition: time `
+      `weekday: # daiy backup except Monday when weekly backup is completed`
+        `- tue`
+        `- wed`
+        `- thu`
+        `- fri`
+        `- sat`
+        `- sun`
+    `action:`
+      `- service: auto_backup.purge`
+      `- service: auto_backup.backup_full`
+        `data:`
+          `name: "DailyBackup: {{ now().strftime('%A, %B %-d, %Y') }}"`
+          `keep_days: 7`
 
-**FUTURE**
+## Perform Weekly Backup 
 
-Look at utilising common scripts for making announcements which the individual automations supply a variable that contains the announcement. This would reduce the complexity of some of my automations which contain a lot of repeated code. 
+This, as the name suggests, creates a full backup once per week which is then stored for 28 days. By overlapping the backups, in theory, it should minimise the risk of any changes being losted through server failure or SSD failure. The automation also purges expired backups to clean up the storage.  
 
-**OTHER**
+    `trigger:
+      platform: time
+      at: "02:30:00"
+    condition:
+      condition: time # On Mondays remove expired backups & perform a weekly backup
+      weekday:
+        - mon
+    action:
+      - service: auto_backup.backup_full
+        data:
+          name: "WeeklyBackup: {{ now().strftime('%A, %B %-d, %Y') }}"
+          keep_days: 28 # Store backup for a month, basically perform 1 backup each week and store for 4 weeks.
+      - service: auto_backup.purge` 
 
-Commented out scripts are test scripts put together when experimenting with the capabilities of the SONOS integration. The importance of delays introduced became apparent here, when making announcements or unjoining it is important to include sufficient delay between commands as Home Assistant does not wait for the announcement to complete before executing the next command. This was poorly understood by me and led to a frustrating experiemntal period figuring this out. 
+
+## SCRIPTS
+
+
+## FUTURE
+
+
+
+## OTHER
+
+
