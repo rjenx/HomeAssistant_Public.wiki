@@ -1,4 +1,4 @@
-Backup as it name suggests provides functionality to backup my Home Assistant system. I use the Autobackup integration which provides all the functionality needed. ([Link to Github](https://github.com/jcwillox/hass-auto-backup)). This allows you to define time patterns for backups and what to backup. In mine I have generally followed the recommendations of the author, a partial backup every 6 hours, this takes care of any changes I make to code. A Daily backup which is kept for 7 days and finally a weekly backup which is kept for 28 days. This ensures there is always a backup available for any disasters that may occur
+Backup as it name suggests provides functionality to backup my Home Assistant system. I use the Autobackup integration which provides all the functionality needed. ([Link to Github](https://github.com/jcwillox/hass-auto-backup)). This allows you to define time patterns for backups and what to backed up. In mine I have generally followed the recommendations of the author, a partial backup every 6 hours, this takes care of any changes I make to code. A Daily backup which is kept for 7 days and finally a weekly backup which is kept for 28 days. This ensures there is always a backup available for any disasters that may occur. The trigger in each case is time. Using conditions to define which days of the week and in the action which parts of Home Assistant are backed up. 
 
 ## AUTOMATIONS
 
@@ -64,9 +64,11 @@ This, as the name suggests, creates a full backup once per week which is then st
 
 ## SCRIPTS
 
+None
 
 ## FUTURE
 
+The backups are currently stored within the Home Assistant server, with copies taken to a NAS for extra security. I originally intended to use rsync to do this automatically but currently re-evaluating this as an option or whether to back up to an external store such as Amazon S3 or Dropbox. 
 
 
 ## OTHER
