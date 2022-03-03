@@ -12,7 +12,7 @@ Early on my configuration was broken down into packages of code related to speci
 
 **[Car](https://github.com/rjenx/HomeAssistant_Public/wiki/Car)** - Integration to my car management system and monitoring whether I have left the door unlocked, again!
 
-**Environment** - Smoke, Carbon Monoxide and heat sensors 
+**[Environment](https://github.com/rjenx/HomeAssistant_Public/wiki/Environment)** - Smoke, Carbon Monoxide and heat sensors 
 
 **Heating** - The original yaml to control my Hive heating and recently the addition of smart TRV to control radiators, this is still experimental
 
